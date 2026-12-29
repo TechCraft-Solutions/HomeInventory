@@ -38,13 +38,13 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/HomeInventory'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5561e205a2505fc65cac1fad8e49ac8b2ee8d5ef
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@b7e0d34fb7a9a0b4887e78ab69086f5fa51e27c2
     with:
       app_name: HomeInventory
       app_slug: homeinventory
       bundle_id: com.tcs.homeinventory
       app_description: Home inventory with shared households and expiry reminders
-      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
+      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
     secrets:
