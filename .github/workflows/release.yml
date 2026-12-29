@@ -39,7 +39,7 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/HomeInventory'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@d8dee335efd9379dc045332485be1871355add1c
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@8e10b7b30ef2c55760fef99e6e5224b5b7f6c289
     with:
       app_name: HomeInventory
       app_slug: homeinventory
