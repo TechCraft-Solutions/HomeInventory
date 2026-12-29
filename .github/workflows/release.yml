@@ -6,7 +6,7 @@ name: Release
 #
 #   git tag v0.1.0 && git push origin v0.1.0
 #
-# A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
+# Manual runs without a tag build artifacts only. Supplying a tag republishes it.
 # The engine commits to build against are pinned in ci/pinned-refs.env; the
 # shared workflow reads that file from this checkout.
 #
@@ -20,8 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to (re)build and publish
-        required: true
+        description: Existing tag to rebuild and publish (leave empty for build only)
+        required: false
+        default: ""
       platforms:
         description: "Comma list to build (linux,windows,macos,android); empty = all"
         required: false
@@ -47,6 +48,7 @@ jobs:
       platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
+      publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
       FORGE_PUBLIC_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI }}
