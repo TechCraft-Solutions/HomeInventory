@@ -4,7 +4,7 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.0 && git push origin v0.1.0
+#   git tag v0.1.1 && git push techcraft v0.1.1
 #
 # Manual runs without a tag build artifacts only. Supplying a tag republishes it.
 # The engine commits to build against are pinned in ci/pinned-refs.env; the
@@ -24,7 +24,7 @@ on:
         required: false
         default: ""
       platforms:
-        description: "Comma list to build (linux,windows,macos,android); empty = all"
+        description: "Comma list to build (linux,windows,macos,android); empty = Linux, Windows and Android"
         required: false
         default: ""
 
@@ -45,7 +45,8 @@ jobs:
       app_slug: homeinventory
       bundle_id: com.tcs.homeinventory
       app_description: Home inventory with shared households and expiry reminders
-      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
+      # Keep macOS opt-in until the Blacksmith runner migration is verified.
+      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
       publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
