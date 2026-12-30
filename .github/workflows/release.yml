@@ -7,8 +7,8 @@ name: Release
 #   git tag v0.1.1 && git push techcraft v0.1.1
 #
 # Manual runs without a tag build artifacts only. Supplying a tag republishes it.
-# The engine commits to build against are pinned in ci/pinned-refs.env; the
-# shared workflow reads that file from this checkout.
+# Preview and new tags use the tested engine pair below. Existing tags
+# retain their workflow overrides or the app defaults in ci/pinned-refs.env.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
 # tree (and the shared forge catalogue) from the Forge hub at first run, so
@@ -48,6 +48,14 @@ jobs:
       # Keep macOS opt-in until the Blacksmith runner migration is verified.
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
+      forge_ref: >-
+        ${{ (inputs.tag || github.ref_name) != 'v0.1.0' &&
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '97e644fab310a8847dafac64c612271a03cd3965' ||
+        '' }}
+      nosql_ref: >-
+        ${{ (inputs.tag || github.ref_name) != 'v0.1.0' &&
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '666f6d4e228585a80517dfc17b4eff64212e52d7' ||
+        '' }}
       tag: ${{ inputs.tag || '' }}
       publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
     secrets:
