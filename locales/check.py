@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 TOKEN = re.compile(r"\{\{[^{}]+\}\}|\$\{[^{}]+\}")
+ID_FIELD = re.compile(r"(?:^|[._])id$", re.IGNORECASE)
 
 
 def unique(pairs):
@@ -28,6 +29,9 @@ def load_locales():
                 raise ValueError(f"Missing {lang} text for {key!r}")
             if TOKEN.findall(key) != TOKEN.findall(value) or value.lstrip().startswith(("t:", "$store.")):
                 raise ValueError(f"Invalid {lang} binding for {key!r}")
+            for token in TOKEN.findall(value):
+                if ID_FIELD.search(token.strip("${} ")):
+                    raise ValueError(f"Use a display name instead of {token} in {lang}")
             if any(x in TOKEN.sub("", value) for x in ("{{", "}}", "${")):
                 raise ValueError(f"Malformed {lang} placeholder for {key!r}")
         result[lang] = labels
