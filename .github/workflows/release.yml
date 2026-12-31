@@ -50,7 +50,7 @@ jobs:
       content_mode: hub
       forge_ref: >-
         ${{ (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '2180258d9c2c3988736322b08fa4ff7605d4b818' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '3792a59c3191d4998ef89af279e80873b18542ba' ||
         '' }}
       nosql_ref: >-
         ${{ (inputs.tag || github.ref_name) != 'v0.1.0' &&
