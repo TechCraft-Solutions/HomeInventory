@@ -27,8 +27,18 @@ units, locations and QR values unchanged.
 An invited member starts with read access to shared products. The owner can
 independently allow adding products, editing details, changing quantities and
 archiving. Archiving preserves history. A zero quantity requires archive rights
-and confirmation as well as quantity access. The prototype uses a shared local
-store. Cross-device synchronization still needs verification.
+and confirmation as well as quantity access. The owner can remove an active
+member. A member can leave their own household. Both actions end access to
+shared stock without changing ownership of the products.
+
+The candidate uses a trusted service for shared records in `home-inventory`.
+Accounts stay in `Schemas`. Multi-document updates require a transactional
+backend. Local replica tests covered stock changes between Linux and Android.
+Independent packaged clients still need a production HTTPS session test.
+
+Use Inbox → Sync reminders to check the signed-in user's accessible products
+against their selected lead times (7 days, 1 day or today). Manual sync uses
+the device's calendar date. Background delivery has not been verified.
 
 ## Features
 
