@@ -201,6 +201,7 @@
   "Save permissions": "Сохранить права",
   "Save quantity": "Сохранить",
   "Save reminder settings": "Сохранить настройки",
+  "Scan barcode": "Сканировать штрихкод",
   "Selected household: {{picked_household.name}}": "Семья: {{picked_household.name}}",
   "Selected item: {{picked_lot.name}}": "Продукт: {{picked_lot.name}}",
   "Share a lot": "Общий доступ",
