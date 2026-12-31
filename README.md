@@ -36,6 +36,22 @@ Accounts stay in `Schemas`. Multi-document updates require a transactional
 backend. Local replica tests covered stock changes between Linux and Android.
 Independent packaged clients still need a production HTTPS session test.
 
+### Live inventory in the development candidate
+
+When Inventory is open, a connected native client checks the current lists
+about every three seconds. Only changed results are applied. A filter stays
+active, and editing pauses updates until the dialog closes. If another member
+saves first, review their version before retrying your edit.
+
+Both devices need access to the same trusted backend. Granting permission
+does not upload a device-local inventory. The packaged schema reader only
+fetches definitions. On a read failure, the app keeps the last visible list
+and retries with increasing delays up to 30 seconds. Check the result of a
+failed save before retrying. This feature does not queue offline writes or
+run while the operating system suspends the app.
+
+### Expiry reminders
+
 Use Inbox → Sync reminders to check the signed-in user's accessible products
 against their selected lead times (7 days, 1 day or today). Manual sync uses
 the device's calendar date. Background delivery has not been verified.
