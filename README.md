@@ -6,10 +6,29 @@ households and expiry reminders.
 Bundle id: `com.tcs.homeinventory` · Platforms: desktop (Linux, macOS, Windows)
 and an optional server-rendered web mode.
 
-HomeInventory is a Forge thin shell: the `homeinventory` crate only boots the
-bundle (`forge::start("com.tcs.homeinventory")`), and every screen, model and
-chain is JSON content in `schemas_db/homeinventory/`, read through `nosql_orm`.
-Sign-in is required.
+HomeInventory requires sign-in. Forge reads versioned screens, models and
+workflows from the Schemas database through `nosql_orm`.
+
+## Localizing the candidate
+
+[English](locales/en.json) and [Russian](locales/ru.json) share source labels
+as keys. Run `python3 locales/check.py` from this repository. Keep placeholders
+in their original order. Use the two checked maps as the HomeInventory manifest’s
+`settings.program_data.translations.en` and `.ru` in an isolated rehearsal.
+Forge resolves its shared labels first. Editing a file alone leaves installed
+clients unchanged.
+
+Check both directions in Settings → Appearance → Language, restart and verify
+Inventory, filters, item details, expiry, family and inbox. Keep entered names,
+units, locations and QR values unchanged.
+
+## Family permissions candidate
+
+An invited member starts with read access to shared products. The owner can
+independently allow adding products, editing details, changing quantities and
+archiving. Archiving preserves history. A zero quantity requires archive rights
+and confirmation as well as quantity access. The prototype uses a shared local
+store. Cross-device synchronization still needs verification.
 
 ## Features
 
@@ -27,7 +46,7 @@ Sign-in is required.
   unshare a lot, leave.
 - **Inbox** (`/inbox`) - expiry notices with an unread count, mark read, mute
   and a reminder sync.
-- Light "forest" palette in the one Forge design system, `app-shell` layout.
+- Orchard palette in the one Forge design system, `app-shell` layout.
 
 Notifications are an in-app inbox: there is no email or outbound delivery, and
 invitations are recorded in the app.
