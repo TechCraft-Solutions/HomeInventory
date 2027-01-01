@@ -22,7 +22,13 @@ Check both directions in Settings → Appearance → Language, restart and verif
 Inventory, filters, item details, expiry, family and inbox. Keep entered names,
 units, locations and QR values unchanged.
 
-## Family permissions candidate
+## Households in the test build
+
+Pending invitations appear first. The first household you own opens automatically.
+Choose another household to see its members. **Add member** sends an invitation.
+**Edit** sets a nickname for that household only. Clear it to show just the account
+name. **Permissions** changes access and **Remove** asks for confirmation.
+Households you joined appear below your own.
 
 An invited member starts with read access to shared products. The owner can
 independently allow adding products, editing details, changing quantities and

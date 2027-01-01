@@ -4,6 +4,10 @@ All notable changes to HomeInventory are documented here.
 
 ## [Unreleased]
 
+- Manage members, nicknames and permissions from Households. Pending invitations appear above the member list.
+- Keep refresh and sync buttons compact on narrow toolbars. Highlight the active list or card view.
+- Restore applied inventory filters and calculate low stock when creating or adjusting personal items.
+
 ## [0.1.0] - 2026-12-22
 
 First Forge-era release. HomeInventory is a Forge thin shell
